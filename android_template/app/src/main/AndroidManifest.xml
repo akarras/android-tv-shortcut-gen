@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest package="{PACKAGE_NAME}"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Required to be recognized as an Android TV (Leanback) app -->
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="true" />
+    <uses-feature
+        android:name="android.hardware.type.television"
+        android:required="true" />
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:banner="@drawable/tv_banner"
+        android:supportsRtl="true">
+
+        <!-- Minimal launcher Activity:
+             - On launch, it immediately opens the deep link and finishes.
+             - android:exported is required on Android 12+ for launcher activities.
+             - Apply a lightweight launch theme to show a splash background while resolving the deep link. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.TvShortcut.Launch">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <!-- TV launchers look for LEANBACK_LAUNCHER on TV devices -->
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <!-- Some devices also respect the standard LAUNCHER category -->
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>

@@ -1,0 +1,41 @@
+/*
+ Root Gradle build file for the Android TV shortcut template.
+ This project uses:
+ - Android Gradle Plugin 8.5.x
+ - Kotlin 1.9.x
+
+ Repository resolution is configured in settings.gradle via
+ dependencyResolutionManagement. Avoid declaring repositories here
+ to respect RepositoriesMode.FAIL_ON_PROJECT_REPOS.
+*/
+
+plugins {
+    // No root plugins applied; module-level (app) applies Android/Kotlin plugins.
+}
+
+// Centralized SDK configuration used by the app module.
+// The app/build.gradle can reference these values via `rootProject.ext`.
+ext {
+    compileSdk = 34
+    minSdk = 21
+    targetSdk = 34
+    // Versioning defaults; the generator will replace per-shortcut as needed.
+    defaultVersionCode = 1
+    defaultVersionName = "1.0.0"
+}
+
+// Simple clean task for convenience
+tasks.register('clean', Delete) {
+    delete rootProject.buildDir
+}
+
+// Optional: quick sanity check task that will print environment variables relevant for Android builds.
+tasks.register('printAndroidEnv') {
+    group = "help"
+    description = "Prints key Android-related environment variables (SDK)."
+    doLast {
+        println "ANDROID_SDK_ROOT = ${System.getenv('ANDROID_SDK_ROOT')}"
+        println "ANDROID_HOME     = ${System.getenv('ANDROID_HOME')}"
+        println "JAVA_HOME        = ${System.getenv('JAVA_HOME')}"
+    }
+}

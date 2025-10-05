@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      Launch theme shown immediately when the app starts.
+      It uses a static window background so users see a branded splash while the deep link resolves.
+      Note: Make sure to provide @drawable/splash (XML or PNG). For TV, a 320x180 centered image works well.
+    -->
+    <style name="Theme.TvShortcut.Launch" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <!-- Optional normal app theme in case UI is ever shown (not used by the trampoline activity). -->
+    <style name="Theme.TvShortcut.App" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+</resources>

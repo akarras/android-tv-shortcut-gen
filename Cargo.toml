@@ -1,0 +1,49 @@
+[package]
+name = "apkgen"
+version = "0.1.0"
+edition = "2021"
+description = "Android TV deep link APK generator with egui UI and ADB/Gradle automation"
+license = "MIT OR Apache-2.0"
+default-run = "apkgen"
+
+[dependencies]
+# UI
+eframe = { version = "0.27", default-features = false, features = ["wgpu", "default_fonts"] }
+egui = "0.27"
+egui_extras = "0.27"
+rfd = "0.14"
+
+# Template embedding and generation
+include_dir = "0.7"
+tinytemplate = "1.2"
+
+# Image handling (icons/banners)
+image = { version = "0.24", default-features = false, features = ["png", "jpeg"] }
+
+# Networking and URL handling for remote banner downloads
+reqwest = { version = "0.11", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+url = "2.5"
+
+# Data & utils
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+directories = "5"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+anyhow = "1.0"
+thiserror = "1.0"
+which = "6"
+walkdir = "2"
+fs_extra = "1"
+tempfile = "3"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+
+[profile.release]
+opt-level = "z"
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+
+[profile.dev]
+incremental = true

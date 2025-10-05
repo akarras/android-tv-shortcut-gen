@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default app label; generator may replace {APP_NAME}, or Gradle resValue will override at build time -->
+    <string name="app_name">{APP_NAME}</string>
+</resources>

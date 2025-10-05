@@ -1,0 +1,66 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace = "{PACKAGE_NAME}"
+    compileSdk = rootProject.ext.compileSdk as Integer
+
+    defaultConfig {
+        applicationId = "{PACKAGE_NAME}"
+        minSdk = rootProject.ext.minSdk as Integer
+        targetSdk = rootProject.ext.targetSdk as Integer
+
+        versionCode = {VERSION_CODE} // integer
+        versionName = "{VERSION_NAME}"
+
+        // Inject runtime config for the launcher Activity
+        buildConfigField "String", "DEEP_LINK_URL", "\"{DEEPLINK}\""
+        buildConfigField "String", "TARGET_PACKAGE", "\"{TARGET_PACKAGE}\""
+
+        // Provide the app label via resources (avoids editing strings.xml during generation)
+        resValue "string", "app_name", "{APP_NAME}"
+    }
+
+    buildTypes {
+        debug {
+            // Keep it simple: debug signing for easy ADB sideloading
+            signingConfig = signingConfigs.debug
+        }
+        release {
+            // No minification; this app is extremely small and simple
+            minifyEnabled = false
+            shrinkResources = false
+            // Use debug signing by default; generator can swap to a user keystore later
+            signingConfig = signingConfigs.debug
+        }
+    }
+
+    // Target modern toolchains
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    // Keep APK determinism reasonable for generator naming
+    packaging {
+        resources {
+            excludes += ["/META-INF/{AL2.0,LGPL2.1}"]
+        }
+    }
+}
+
+kotlin {
+    jvmToolchain(17)
+}
+
+dependencies {
+    implementation "androidx.core:core-ktx:1.13.1"
+    // Kotlin stdlib pulled by plugin; declare explicitly if desired:
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:1.9.22"
+}
